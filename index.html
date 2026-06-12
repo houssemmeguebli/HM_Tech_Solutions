@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="HM Tech Solutions - Full-Stack Web Development & DevOps Studio" />
+    <meta name="author" content="HM Tech Solutions" />
+    <title>HM Tech Solutions | Full-Stack Web Development & DevOps</title>
+    <!-- Favicon-->
+    <link rel="icon" type="image/x-icon" href="assets/logo.png" />
+    <!-- Custom Google font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Bootstrap icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="css/styles.css" rel="stylesheet" />
+    <link href="css/modern-header.css" rel="stylesheet" />
+    <link href="css/modern-navbar.css" rel="stylesheet" />
+    <link href="css/modern-sections.css" rel="stylesheet" />
+    <link href="css/contact-footer.css" rel="stylesheet" />
+    <link href="css/scroll-enhancements.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <!-- ====== Lightbox Styles ====== -->
+    <style>
+        /* Overlay */
+        #lb-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #lb-overlay.lb-open {
+            display: flex;
+            animation: lb-fade-in 0.25s ease;
+        }
+
+        @keyframes lb-fade-in {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Blurred backdrop */
+        #lb-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 5, 15, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        /* Dialog box */
+        #lb-dialog {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 94vw;
+            max-width: 1200px;
+            max-height: 95vh;
+            padding: 0;
+            animation: lb-scale-in 0.28s cubic-bezier(.22, .68, 0, 1.2);
+        }
+
+        @keyframes lb-scale-in {
+            from {
+                transform: scale(0.88);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Main image wrapper */
+        #lb-img-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-height: 72vh;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        #lb-main-img {
+            display: block;
+            max-width: 100%;
+            max-height: 72vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+            border-radius: 12px;
+        }
+
+        /* Spinner */
+        #lb-loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            display: none;
+        }
+
+        #lb-loader span {
+            width: 44px;
+            height: 44px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            border-top-color: #a78bfa;
+            border-radius: 50%;
+            animation: lb-spin 0.7s linear infinite;
+        }
+
+        @keyframes lb-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Close button */
+        #lb-close {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            backdrop-filter: blur(8px);
+        }
+
+        #lb-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Prev / Next */
+        #lb-prev,
+        #lb-next {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            backdrop-filter: blur(8px);
+        }
+
+        #lb-prev {
+            left: 16px;
+        }
+
+        #lb-next {
+            right: 16px;
+        }
+
+        #lb-prev:hover,
+        #lb-next:hover {
+            background: rgba(167, 139, 250, 0.25);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        /* Counter */
+        #lb-counter {
+            margin-top: 14px;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Thumbnail strip */
+        #lb-thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(167, 139, 250, 0.4) transparent;
+        }
+
+        .lb-thumb {
+            flex-shrink: 0;
+            width: 72px;
+            height: 52px;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s, opacity 0.2s;
+            opacity: 0.55;
+        }
+
+        .lb-thumb:hover {
+            opacity: 0.85;
+            transform: scale(1.06);
+        }
+
+        .lb-thumb-active {
+            border-color: #a78bfa;
+            opacity: 1;
+            transform: scale(1.08);
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 600px) {
+            #lb-prev {
+                left: 8px;
+            }
+
+            #lb-next {
+                right: 8px;
+            }
+
+            #lb-prev,
+            #lb-next {
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+
+            .lb-thumb {
+                width: 54px;
+                height: 40px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main>
+        <!-- Navigation-->
+        <nav class="modern-navbar fixed-top">
+            <div class="scroll-progress"></div>
+            <div class="container px-3 px-sm-5">
+                <div class="navbar-content">
+                    <a class="navbar-logo" href="">
+                        <div class="logo-icon">
+                            <span class="logo-text">H</span>
+                        </div>
+                        <div class="logo-name">
+                            <span class="logo-first">HM Tech Solutions</span>
+                        </div>
+                    </a>
+
+                    <div class="navbar-menu">
+                        <a class="nav-link-modern" href="#projets">
+                            <i class="bi bi-code-slash"></i>
+                            <span>Projects</span>
+                        </a>
+                        <a class="nav-link-modern" href="#contact">
+                            <i class="bi bi-envelope"></i>
+                            <span>Contact</span>
+                        </a>
+                    </div>
+
+                    <div class="navbar-actions">
+                        <a href="#contact" class="navbar-cta">
+                            <span>Contact Me</span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <button class="mobile-toggle" type="button">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Header-->
+        <header class="hero-section" id="mainHeader">
+            <div class="hero-background">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+
+            <div class="container px-5 py-5">
+                <div class="row gx-5 align-items-center min-vh-100">
+                    <div class="col-lg-6 order-2 order-lg-1">
+                        <!-- Header text content-->
+                        <div class="hero-content text-center text-lg-start">
+                            <div class="hero-greeting mb-1">
+                                <span class="greeting-text">Welcome to</span>
+                            </div>
+                            <h1 class="hero-title mb-2">
+                                <span class="name-highlight">HM Tech</span>
+                                <span class="name-primary">Solutions</span>
+                            </h1>
+
+                            <p class="hero-subtitle mb-2">
+                                Crafting digital experiences with <span class="highlight-text">modern
+                                    technologies</span>
+                                and innovative solutions that drive business growth.
+                            </p>
+
+                            <div class="hero-stats mb-2">
+                                <div class="stat-item">
+                                    <span class="stat-number">2+</span>
+                                    <span class="stat-label">Years Experience</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">10+</span>
+                                    <span class="stat-label">Projects Completed</span>
+                                </div>
+                            </div>
+
+                            <div class="hero-actions">
+                                <a class="btn-primary-modern" href="#contact">
+                                    <span>Let's Work Together</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 order-1 order-lg-2">
+                        <!-- Enhanced profile picture-->
+                        <div class="hero-image-container">
+                            <div class="profile-wrapper">
+                                <div class="profile-glow"></div>
+                                <div class="profile-ring"></div>
+                                <div class="profile-background"></div>
+                                <div class="image-frame">
+                                    <img class="profile-image" src="assets/tech_hero_image.png"
+                                        alt="HM Tech Solutions - Software Development Studio">
+                                    <div class="image-overlay"></div>
+                                </div>
+                                <div class="profile-decoration">
+                                    <div class="tech-badge badge-react">
+                                        <i class="fab fa-react"></i>
+                                        <span>React</span>
+                                    </div>
+                                    <div class="tech-badge badge-js">
+                                        <i class="fab fa-js-square"></i>
+                                        <span>JavaScript</span>
+                                    </div>
+                                    <div class="tech-badge badge-node">
+                                        <i class="fab fa-node-js"></i>
+                                        <span>Node.js</span>
+                                    </div>
+                                    <div class="tech-badge badge-python">
+                                        <i class="fab fa-python"></i>
+                                        <span>Python</span>
+                                    </div>
+                                </div>
+                                <div class="status-indicator">
+                                    <div class="status-dot"></div>
+                                    <span class="status-text">Available for projects</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!--End Header-->
+        <!-- Enhanced About Section-->
+        <section class="modern-about-section py-5" id="animationSection">
+            <div class="container px-5">
+                <div class="row gx-5 justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="about-content">
+                            <div class="section-header text-center mb-5">
+                                <div class="section-badge">
+                                    <i class="bi bi-building"></i>
+                                    <span>About Us</span>
+                                </div>
+                                <h2 class="section-title">
+                                    Passionate <span class="highlight-gradient">Developers</span> &
+                                    <span class="highlight-gradient">Problem Solvers</span>
+                                </h2>
+                                <p class="section-subtitle">
+                                    Crafting digital solutions with precision and creativity
+                                </p>
+                            </div>
+
+                            <div class="row gx-5 align-items-center">
+                                <div class="col-lg-6">
+                                    <div class="about-text">
+                                        <div class="text-block mb-4">
+                                            <h4 class="text-primary mb-3"><i class="bi bi-building-fill me-2"></i>Who We
+                                                Are</h4>
+                                            <p class="mb-4">
+                                                We are <strong>HM Tech Solutions</strong>, a dedicated software
+                                                engineering team.
+                                                We build exceptional digital products that combine beautiful aesthetics
+                                                with robust backend systems.
+                                                Our team brings deep expertise in full-stack architecture, DevOps
+                                                automation, and scalable cloud deployments.
+                                            </p>
+                                        </div>
+
+                                        <div class="services-mini-grid">
+                                            <div class="service-item">
+                                                <div class="service-icon"><i class="bi bi-laptop"></i></div>
+                                                <div class="service-info">
+                                                    <h5>Frontend Development</h5>
+                                                    <p>Crafting stunning, pixel-perfect, and highly responsive user
+                                                        interfaces using React, Angular, and Flutter.</p>
+                                                </div>
+                                            </div>
+                                            <div class="service-item">
+                                                <div class="service-icon"><i class="bi bi-cpu"></i></div>
+                                                <div class="service-info">
+                                                    <h5>Backend & API Systems</h5>
+                                                    <p>Building secure, scalable, and high-performance server logic and
+                                                        database systems with Spring Boot, .NET, and Node.js.</p>
+                                                </div>
+                                            </div>
+                                            <div class="service-item">
+                                                <div class="service-icon"><i class="bi bi-shield-check"></i></div>
+                                                <div class="service-info">
+                                                    <h5>DevOps & Monitoring</h5>
+                                                    <p>Setting up automated CI/CD pipelines, containerized Docker
+                                                        deployments, and real-time system monitoring.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="skills-showcase">
+                                        <div class="skill-category">
+                                            <h5 class="skill-title">Frontend</h5>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">Angular</span>
+                                                <span class="skill-tag">React</span>
+                                                <span class="skill-tag">Flutter</span>
+                                            </div>
+                                        </div>
+                                        <div class="skill-category">
+                                            <h5 class="skill-title">Backend</h5>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">Spring Boot</span>
+                                                <span class="skill-tag">.NET</span>
+                                                <span class="skill-tag">Node.js</span>
+                                            </div>
+                                        </div>
+                                        <div class="skill-category">
+                                            <h5 class="skill-title">Tools & Others</h5>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">Git</span>
+                                                <span class="skill-tag">Docker</span>
+                                                <span class="skill-tag">Azure</span>
+                                                <span class="skill-tag">Figma</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+        <!-- Enhanced CTA Section-->
+        <section class="modern-cta-section py-5">
+            <div class="cta-background">
+                <div class="cta-particles"></div>
+                <div class="cta-gradient"></div>
+            </div>
+            <div class="container px-5 my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="cta-content text-center">
+                            <div class="cta-icon">
+                                <i class="bi bi-rocket-takeoff"></i>
+                            </div>
+                            <h2 class="cta-title">
+                                Ready to Build Something
+                                <span class="cta-highlight">Amazing</span> Together?
+                            </h2>
+                            <p class="cta-subtitle">
+                                Let's collaborate and turn your ideas into powerful digital solutions.
+                                I'm here to help bring your vision to life.
+                            </p>
+
+                            <div class="cta-stats">
+                                <div class="cta-stat">
+                                    <span class="stat-number">4h</span>
+                                    <span class="stat-label">Response Time</span>
+                                </div>
+                                <div class="cta-stat">
+                                    <span class="stat-number">100%</span>
+                                    <span class="stat-label">Commitment</span>
+                                </div>
+                                <div class="cta-stat">
+                                    <span class="stat-number">∞</span>
+                                    <span class="stat-label">Possibilities</span>
+                                </div>
+                            </div>
+
+                            <div class="cta-actions">
+                                <a class="cta-btn-primary" href="#contact">
+                                    <span>Start a Project</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Enhanced Projects Section-->
+        <section class="modern-projects-section py-5" id="projets">
+            <div class="container px-5">
+                <div class="section-header text-center mb-5">
+                    <div class="section-badge">
+                        <i class="bi bi-code-slash"></i>
+                        <span>Portfolio</span>
+                    </div>
+                    <h2 class="section-title">
+                        Featured <span class="highlight-gradient">Projects</span> &
+                        <span class="highlight-gradient">Innovations</span>
+                    </h2>
+                    <p class="section-subtitle">
+                        Showcasing our experience in creating impactful digital solutions
+                    </p>
+                </div>
+
+                <div class="projects-filter-bar text-center mb-5">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="full-stack">Full-Stack</button>
+                    <button class="filter-btn" data-filter="e-commerce">E-Commerce</button>
+                    <button class="filter-btn" data-filter="devops-ai">DevOps & AI</button>
+                    <button class="filter-btn" data-filter="specialized">Specialized Systems</button>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Altrad Project -->
+                    <div class="project-card" data-categories="full-stack">
+                        <div class="project-status">
+                            <span class="status-badge current">Latest Project</span>
+                        </div>
+                        <div class="project-images">
+                            <div class="image-gallery"
+                                data-images='["assets/altrad1.jpg", "assets/altrad2.jpg", "assets/altrad3.jpg", "assets/altrad4.jpg", "assets/altrad5.jpg"]'>
+                                <img class="gallery-image" src="assets/altrad1.jpg" alt="Altrad WeldTrack">
+                                <button class="gallery-btn prev-btn" onclick="previousImage(this)"><i
+                                        class="bi bi-chevron-left"></i></button>
+                                <button class="gallery-btn next-btn" onclick="nextImage(this)"><i
+                                        class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">Altrad WeldTrack – Welder Qualification Management System</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-shield-check"></i>
+                                    <span>Industrial & Compliance</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                A comprehensive welder qualification and certification management platform designed for
+                                Altrad. Streamlines compliance auditing, tracking, and validation of welder
+                                certifications. Features a real-time status dashboard, secure role-based access, QR-code
+                                verification, and automated PDF generation for certificates.
+                            </p>
+                            <div class="project-actions">
+                                <a href="http://217.182.66.101/#/login" target="_blank" class="project-link">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                    <span>Live Platform</span>
+                                </a>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Spring Boot</span>
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">CI/CD</span>
+                                <span class="tech-tag">Nexsus</span>
+                                <span class="tech-tag">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AutoPark Project -->
+                    <div class="project-card" data-categories="full-stack">
+                        <div class="project-images">
+                            <div class="image-gallery"
+                                data-images='["assets/autopark1.jpg", "assets/autopark2.jpg", "assets/autopark3.jpg", "assets/autopark4.jpg"]'>
+                                <img class="gallery-image" src="assets/autopark1.jpg" alt="AutoPark Platform">
+                                <button class="gallery-btn prev-btn" onclick="previousImage(this)"><i
+                                        class="bi bi-chevron-left"></i></button>
+                                <button class="gallery-btn next-btn" onclick="nextImage(this)"><i
+                                        class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">AutoPark – Fleet & Vehicle Maintenance Management System</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-car-front-fill"></i>
+                                    <span>Fleet Management & Automation</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                An automated vehicle maintenance and fleet tracking platform designed to coordinate
+                                service schedules, manage vehicle registration documents, and send real-time alerts.
+                                Integrates a custom Telegram bot to instantly dispatch maintenance reminders, renewal
+                                notifications, and system alerts to drivers and administrators.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Spring Boot</span>
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Telegram Bot</span>
+                                <span class="tech-tag">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cannaya Collection Project -->
+                    <div class="project-card" data-categories="e-commerce">
+                        <div class="project-images">
+                            <div class="image-gallery"
+                                data-images='["assets/canneya1.jpg", "assets/canneya2.jpg", "assets/canneya3.jpg"]'>
+                                <img class="gallery-image" src="assets/canneya1.jpg" alt="Cannaya Collection Boutique">
+                                <button class="gallery-btn prev-btn" onclick="previousImage(this)"><i
+                                        class="bi bi-chevron-left"></i></button>
+                                <button class="gallery-btn next-btn" onclick="nextImage(this)"><i
+                                        class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">Cannaya Collection – E-Commerce Boutique</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-bag-heart-fill"></i>
+                                    <span>E-Commerce Boutique</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                A premium e-commerce platform dedicated to modest fashion and elegant wear. Showcases
+                                curated collections of premium hijabs, designer abayas, evening dresses, and classic
+                                modest outfits with a seamless shopping experience and responsive checkout flows.
+                            </p>
+                            <div class="project-actions">
+                                <a href="https://cannayacollection.netlify.app/" target="_blank" class="project-link">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                    <span>Live Platform</span>
+                                </a>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Tailwind CSS</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">Netlify</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jibli Project -->
+                    <div class="project-card" data-categories="full-stack e-commerce">
+                        <div class="project-images">
+                            <div class="image-gallery"
+                                data-images='["assets/jibli-main.png", "assets/jibli-dashboard.png"]'>
+                                <img class="gallery-image" src="assets/jibli-main.png" alt="Jibli Platform">
+                                <button class="gallery-btn prev-btn" onclick="previousImage(this)"><i
+                                        class="bi bi-chevron-left"></i></button>
+                                <button class="gallery-btn next-btn" onclick="nextImage(this)"><i
+                                        class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">Jibli – Full-Stack Delivery & E-commerce Platform</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-truck"></i>
+                                    <span>E-commerce & Delivery</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Scalable delivery and e-commerce platform connecting customers, companies, and delivery
+                                personnel.
+                                Features real-time tracking, secure authentication, analytics dashboards, and optimized
+                                performance with Redis caching.
+                            </p>
+                            <div class="project-actions">
+                                <a href="https://jibli.ovh" target="_blank" class="project-link">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                    <span>Live Platform</span>
+                                </a>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">Spring Boot</span>
+                                <span class="tech-tag">Angular</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Redis</span>
+                                <span class="tech-tag">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MotorBench Project -->
+                    <div class="project-card" data-categories="devops-ai">
+                        <div class="project-images">
+                            <div class="image-gallery"
+                                data-images='["assets/loginPage.png", "assets/taskStatMobile.png", "assets/torqueCalibration.png", "assets/EmployeeStat.png", "assets/LLM.png"]'>
+                                <img class="gallery-image" src="assets/loginPage.png" alt="MotorBench">
+                                <button class="gallery-btn prev-btn" onclick="previousImage(this)"><i
+                                        class="bi bi-chevron-left"></i></button>
+                                <button class="gallery-btn next-btn" onclick="nextImage(this)"><i
+                                        class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">MotorBench Real Time BLDC Testing Platform</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-gear-fill"></i>
+                                    <span>Dev & AI</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Cross-platform application for automated BLDC motor testing with real-time
+                                communication,
+                                AI integration, and XGBoost-based optimization for enhanced performance in embedded
+                                systems.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Flutter</span>
+                                <span class="tech-tag">Express.js</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">XGBoost</span>
+                                <span class="tech-tag">AI/ML</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 1 -->
+                    <div class="project-card" data-categories="devops-ai">
+                        <div class="project-images">
+                            <div class="image-gallery"
+                                data-images='[ "assets/2.png", "assets/3.png", "assets/4.png", "assets/5.png", "assets/6.png"]'>
+                                <img class="gallery-image" src="assets/2.png" alt="CI/CD Pipeline">
+                                <button class="gallery-btn prev-btn" onclick="previousImage(this)"><i
+                                        class="bi bi-chevron-left"></i></button>
+                                <button class="gallery-btn next-btn" onclick="nextImage(this)"><i
+                                        class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">Integrated CI/CD Pipeline with Monitoring</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-gear-wide-connected"></i>
+                                    <span>DevOps</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Fully automated CI/CD pipeline with Jenkins, Docker containerization, and real-time
+                                monitoring
+                                using Prometheus/Grafana for optimized software development lifecycle.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Jenkins</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">SonarQube</span>
+                                <span class="tech-tag">Prometheus</span>
+                                <span class="tech-tag">Grafana</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div class="project-card" data-categories="full-stack e-commerce">
+                        <div class="project-images">
+                            <div class="image-gallery"
+                                data-images='["assets/LandingPage.png", "assets/CArt.png", "assets/product.png"]'>
+                                <img class="gallery-image" src="assets/LandingPage.png" alt="MegStore">
+                                <button class="gallery-btn prev-btn" onclick="previousImage(this)"><i
+                                        class="bi bi-chevron-left"></i></button>
+                                <button class="gallery-btn next-btn" onclick="nextImage(this)"><i
+                                        class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">MegStore</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-shop"></i>
+                                    <span>E-Commerce</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Dynamic eCommerce platform with advanced UI, real-time order management, and integrated
+                                analytics
+                                for streamlined online business operations.
+                            </p>
+                            <div class="project-actions">
+                                <a href="https://megstore.vercel.app/" target="_blank" class="project-link">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                    <span>Live Platform</span>
+                                </a>
+                            </div>
+                            <div class="project-tech">
+                                <span class="tech-tag">ASP.NET Core</span>
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Power BI</span>
+                                <span class="tech-tag">SQL Server</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div class="project-card" data-categories="full-stack">
+                        <div class="project-media">
+                            <video controls>
+                                <source src="assets/TeleWorkPro.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">TeleWorkPro</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-laptop"></i>
+                                    <span>Remote Work</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Intuitive web application for remote work management, handling requests and tracking
+                                productivity
+                                for companies embracing the future of work.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">.NET</span>
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">MUI</span>
+                                <span class="tech-tag">SQL Server</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4 -->
+                    <div class="project-card" data-categories="full-stack">
+                        <div class="project-media">
+                            <video controls>
+                                <source src="assets/CoConsult.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">CoConsult</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-people-fill"></i>
+                                    <span>HR Management</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Streamlined HR web application revolutionizing recruitment, employee management, and
+                                performance
+                                tracking for optimized HR operations.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Spring</span>
+                                <span class="tech-tag">Angular</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 5 -->
+                    <div class="project-card" data-categories="specialized">
+                        <div class="project-media">
+                            <video controls>
+                                <source src="assets/infinityFarm.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">InfinityFarm</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-tree-fill"></i>
+                                    <span>Agriculture</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Comprehensive farming platform solving daily challenges with user-friendly tools for
+                                financial tracking,
+                                field organization, and equipment management.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Symfony</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 6 -->
+                    <div class="project-card" data-categories="specialized">
+                        <div class="project-images">
+                            <div class="main-image">
+                                <img src="assets/foyer.webp" alt="DormBloc">
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">DormBloc</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-building"></i>
+                                    <span>Backend API</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                University dorm management system simplifying resident registrations, room assignments,
+                                and maintenance requests with efficient administrative tools.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Spring</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Swagger</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 7 -->
+                    <div class="project-card" data-categories="specialized">
+                        <div class="project-images">
+                            <div class="main-image">
+                                <img src="assets/test.jpg" alt="AirManage">
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">AirManage</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-airplane"></i>
+                                    <span>Management System</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Comprehensive airport management application streamlining flight scheduling, passenger
+                                management,
+                                and resource allocation with user-friendly interface.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">.NET MVC</span>
+                                <span class="tech-tag">Entity Framework</span>
+                                <span class="tech-tag">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!--
+                    <div class="project-card">
+                        <div class="project-media">
+                            <video controls>
+                                <source src="assets/Video.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-header">
+                                <h3 class="project-title">Municipal Elections App</h3>
+                                <div class="project-category">
+                                    <i class="bi bi-vote-fill"></i>
+                                    <span>Desktop App</span>
+                                </div>
+                            </div>
+                            <p class="project-description">
+                                Desktop application for managing municipal elections on Linux, providing comprehensive tools 
+                                for efficient electoral process management.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">C</span>
+                                <span class="tech-tag">Glade</span>
+                                <span class="tech-tag">Linux</span>
+                            </div>
+                        </div>
+                    </div>
+                -->
+                </div>
+            </div>
+
+            </div>
+
+        </section>
+
+        <!-- New Contact Section-->
+        <section class="new-contact-section" id="contact">
+            <div class="container px-5 py-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="contact-card">
+                            <div class="contact-header text-center mb-5">
+                                <div class="contact-icon">
+                                    <i class="bi bi-envelope-heart"></i>
+                                </div>
+                                <h2 class="contact-title">Let's Work Together</h2>
+                                <p class="contact-subtitle">Ready to bring your ideas to life? Drop me a message!</p>
+                            </div>
+
+                            <div class="contact-info-row">
+                                <div class="info-item">
+                                    <i class="bi bi-geo-alt"></i>
+                                    <span>Tunis, Tunisia</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="bi bi-clock"></i>
+                                    <span>4h Response </span>
+                                </div>
+                            </div>
+
+                            <form id="contactForm" action="https://formspree.io/f/xvoeobqn" method="POST"
+                                onsubmit="submitForm(event)" class="contact-form">
+                                <div class="form-group">
+                                    <input type="text" name="name" required class="form-control"
+                                        placeholder="Your Name">
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" name="email" required class="form-control"
+                                        placeholder="Your Email">
+                                </div>
+                                <div class="form-group">
+                                    <textarea name="message" required class="form-control" rows="5"
+                                        placeholder="Tell me about your project..."></textarea>
+                                </div>
+                                <button type="submit" class="contact-btn" id="submitButton">
+                                    <span class="btn-text">Send Message</span>
+                                    <i class="bi bi-send"></i>
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function submitForm(event) {
+                    event.preventDefault();
+                    const submitButton = document.getElementById("submitButton");
+                    const btnText = submitButton.querySelector('.btn-text');
+
+                    submitButton.disabled = true;
+                    btnText.textContent = 'Sending...';
+
+                    var xhr = new XMLHttpRequest();
+                    xhr.open("POST", "https://formspree.io/f/xvoeobqn");
+                    xhr.setRequestHeader("Content-Type", "application/json");
+                    xhr.onload = function () {
+                        submitButton.disabled = false;
+                        btnText.textContent = 'Send Message';
+
+                        if (xhr.status === 200) {
+                            Swal.fire({
+                                title: 'Message Sent!',
+                                text: 'Thank you for reaching out. I\'ll get back to you soon!',
+                                icon: 'success',
+                                confirmButtonText: 'Great!'
+                            }).then(() => {
+                                document.getElementById("contactForm").reset();
+                            });
+                        } else {
+                            Swal.fire({
+                                title: 'Oops!',
+                                text: 'Something went wrong. Please try again.',
+                                icon: 'error',
+                                confirmButtonText: 'OK'
+                            });
+                        }
+                    };
+
+                    var formData = new FormData(document.getElementById("contactForm"));
+                    xhr.send(JSON.stringify(Object.fromEntries(formData)));
+                }
+            </script>
+        </section>
+
+    </main>
+
+    <!-- Modern Independent Footer-->
+    <footer class="modern-footer-section">
+        <div class="footer-waves"></div>
+        <div class="container px-3 px-sm-5">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <span>HM</span>
+                    </div>
+                    <h4>HM Tech Solutions</h4>
+                    <p>Full-Stack Web Development & DevOps Studio crafting digital experiences with modern technologies
+                        and innovative solutions.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#mainHeader">Home</a></li>
+                        <li><a href="#projets">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h5>Get In Touch</h5>
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Tunis, Tunisia</span>
+                    </div>
+                    <div class="availability">
+                        <div class="status-dot"></div>
+                        <span>Available for projects</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; <span id="currentYear"></span> HM Tech Solutions. All rights reserved.</p>
+                </div>
+                <div class="footer-cta">
+                    <a href="#contact" class="cta-link">
+                        <span>Let's Work Together</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- Bootstrap core JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+
+    <!-- sweetalert2 Library-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TWS73P9FD8"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-TWS73P9FD8');
+    </script>
+    <script src="js/navbar.js"></script>
+    <script src="js/gallery.js"></script>
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Projects filtering system
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.projects-grid .project-card');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    projectCards.forEach(card => {
+                        const categories = card.getAttribute('data-categories') || '';
+
+                        if (filterValue === 'all' || categories.split(' ').includes(filterValue)) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.classList.remove('fade-out');
+                                card.classList.add('fade-in');
+                            }, 50);
+                        } else {
+                            card.classList.add('fade-out');
+                            card.classList.remove('fade-in');
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

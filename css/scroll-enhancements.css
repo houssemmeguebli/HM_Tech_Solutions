@@ -1,0 +1,15 @@
+/* ================================================
+   Custom Scrollbar
+   ================================================ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1e30f3, #e21e80);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #e21e80, #1e30f3);
+}
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
